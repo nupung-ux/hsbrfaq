@@ -69,18 +69,30 @@
     .hero-badge { font-size: .8125rem; font-weight: 600; color: #bae6fd; letter-spacing: -.01em; }
     .hero h1 { font-size: 1.625rem; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; }
     .hero-sub { font-size: .9375rem; color: #dbeafe; margin-top: 6px; line-height: 1.5; }
-    .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
     .quick button {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       min-height: 76px; padding: 10px 4px; border-radius: 14px;
       background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
-      color: #fff; font-size: .875rem; font-weight: 700; line-height: 1.25; text-align: center;
+      color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.25; text-align: center;
       transition: background .15s, transform .1s;
     }
     .quick button:active { transform: scale(.97); background: rgba(255,255,255,.22); }
     .quick button .icon { width: 22px; height: 22px; color: #fcd34d; }
     .quick button.primary { background: #fbbf24; border-color: #fbbf24; color: #451a03; }
     .quick button.primary .icon { color: #78350f; }
+    .quick button.video { background: #e11d48; border-color: #e11d48; }
+    .quick button.video .icon { color: #fff; }
+    .btn-video { background: #fff1f2; color: #be123c; border: 1.5px solid #fecdd3; }
+    .btn-video:active { background: #ffe4e6; }
+    .faq-a .btn-video { min-height: 44px; font-size: .9375rem; }
+    .video-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+    .video-tabs::-webkit-scrollbar { display: none; }
+    .video-tabs button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 10px; background: #f1f5f9; color: var(--ink-soft); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+    .video-tabs button.active { background: #e11d48; color: #fff; }
+    .video-caption { font-size: .9375rem; font-weight: 700; color: var(--ink); }
+    .video-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .video-actions .btn { padding: 0 8px; font-size: .875rem; }
 
     /* ================= 검색 + 카테고리 (스크롤해도 위에 붙어 있음) ================= */
     .sticky-bar {
@@ -322,6 +334,7 @@
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   </svg>
 
@@ -334,9 +347,13 @@
       <p class="hero-sub">학교에 전화하지 않아도 궁금한 내용을 바로 찾아볼 수 있습니다.</p>
 
       <div class="quick">
+        <button type="button" class="video" data-video="0">
+          <svg class="icon"><use href="#i-play"/></svg>
+          <span>나이스<br />이용방법</span>
+        </button>
         <button type="button" data-modal="contact-modal">
           <svg class="icon"><use href="#i-phone"/></svg>
-          <span>주요 연락처</span>
+          <span>주요<br />연락처</span>
         </button>
         <button type="button" class="primary" data-modal="alrimi-modal">
           <svg class="icon"><use href="#i-steps"/></svg>
@@ -409,6 +426,9 @@
             <a class="btn btn-navy btn-block" style="margin-top:12px" href="./attendance-guide-2026.pdf" download="화성바른초등학교_2026_출결안내_가정통신문.pdf">
               <svg class="icon"><use href="#i-down"/></svg>2026 출결안내 가정통신문(PDF)
             </a>
+            <button type="button" class="btn btn-video btn-block" style="margin-top:8px" data-video="0">
+              <svg class="icon"><use href="#i-play"/></svg>나이스 이용방법 영상 보기 (5편)
+            </button>
           </div>
         </section>
       </div>
@@ -445,6 +465,29 @@
       <p class="small">※ 본 웹 앱은 학부모님의 편의를 위해 자주 묻는 질문을 정리한 안내서입니다. 세부 기준과 양식은 학교 홈페이지와 가정통신문을 참고해 주세요.</p>
       <button type="button" class="edit-link" id="toggle-admin-btn" hidden><svg class="icon" style="width:15px;height:15px"><use href="#i-edit"/></svg><span id="admin-btn-label">학교 맞춤 편집 (교사용)</span></button>
     </footer>
+  </div>
+
+  <!-- ================= 모달 0: 나이스 학부모서비스 유튜브 영상 ================= -->
+  <div class="modal" id="neis-video-modal" role="dialog" aria-modal="true" aria-labelledby="neis-video-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 id="neis-video-title">나이스 학부모서비스 이용방법</h2>
+          <p>아래에서 보고 싶은 안내 영상을 고르세요</p>
+        </div>
+        <button type="button" class="sheet-close" data-close aria-label="닫기"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sheet-body">
+        <div class="video-tabs" id="neis-video-tabs"></div>
+        <div class="yt"><iframe id="neis-video-iframe" src="" title="나이스 학부모서비스 이용방법 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="video-caption" id="neis-video-caption"></p>
+        <div class="video-actions">
+          <a class="btn btn-video" id="neis-video-external-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-play"/></svg>유튜브에서 열기</a>
+          <a class="btn btn-navy" href="https://parents.neis.go.kr" target="_blank" rel="noopener noreferrer">나이스 바로가기</a>
+        </div>
+        <p class="info"><svg class="icon"><use href="#i-info"/></svg><span>영상이 재생되지 않으면 <strong>유튜브에서 열기</strong>를 눌러 주세요.</span></p>
+      </div>
+    </div>
   </div>
 
   <!-- ================= 모달 1: 주요 연락처 ================= -->
@@ -540,6 +583,15 @@
 
   <!-- ================= 자바스크립트 ================= -->
   <script>
+    // 나이스 학부모서비스 유튜브 안내 영상 5편 (id는 유튜브 주소의 v= 뒤 글자)
+    const NEIS_VIDEOS = [
+      { label: '회원가입과 자녀등록', id: 'KAWvczCKBD0' },
+      { label: '결석신고서 작성', id: 'eJRccuEB5uI' },
+      { label: '지각, 조퇴, 결과', id: 'feDdYaMfs6U' },
+      { label: '체험학습 신청서', id: 'VndKQ4pvJRU' },
+      { label: '체험학습 보고서', id: 'Riz86IDj0NY' }
+    ];
+
     /*DATA-START*/
     // 1. 기본 설정 및 연락처
     const DEFAULT_SETTINGS = {
@@ -578,6 +630,7 @@
         q: '결석신고서와 체험학습 서류는 종이로 내나요?',
         a: '• 3월 첫 주: 종이 서류 제출이 가능합니다. (학교홈페이지 – 학교양식 활용 또는 해당 앱의 \'2026 출결안내 가정통신문(PDF) 내려받기\' 버튼에서 다운로드 가능)\n• 3월 2주부터: 전면 NEIS 대국민 학부모서비스(https://parents.neis.go.kr)를 통해서만 결석신고서, 교외체험학습 신청서 및 보고서를 제출합니다.',
         tag: '3월 2주부터 NEIS 전면',
+        videoTab: 1,
         keywords: ['종이', '양식', '결석신고서', '체험학습', '3월 첫 주', 'NEIS', '학부모서비스']
       },
       {
@@ -586,6 +639,7 @@
         q: 'NEIS 학부모서비스 가입 및 자녀등록 절차는 어떻게 되나요?',
         a: '1. 접속: NEIS 대국민 학부모서비스(https://parents.neis.go.kr)\n2. 로그인: 아이디/패스워드(일부 열람 제한), 디지털원패스(onepass.go.kr), 간편인증(카카오톡·네이버·PASS 등)\n3. 자녀등록: 학부모서비스 메인 [자녀등록하기]에서 학교명·학년·반·번호·이름 입력 후 정보제공 요청\n4. 학생 동의: 나이스플러스 학생 로그인 → 나의 정보관리(보호자승인관리)에서 학부모 정보 확인 후 \'동의\'\n\n※ 이전 학부모서비스 회원은 신규 회원가입 후 [이전회원 자녀등록]을 클릭하여 현재 소속정보 확인 및 등록 시 바로 이용할 수 있습니다.',
         tag: 'parents.neis.go.kr',
+        videoTab: 0,
         keywords: ['NEIS', '나이스', '가입', '자녀등록', '디지털원패스', '간편인증', '나이스플러스', '이전회원']
       },
       {
@@ -594,6 +648,7 @@
         q: '병결(질병결석) 기준 및 증빙서류는 어떻게 되나요?',
         a: '• 질병으로 인한 1~2일 결석: NEIS 학부모서비스 신청 접수 시 \'사유\'란에 적은 내용으로 학부모 의견서를 대체합니다. (증빙서류 첨부 필수 아님)\n• 질병으로 인한 3일 이상 결석: 의사진단서, 의사소견서, 진료확인서 중 택1하여 첨부파일로 반드시 제출해야 합니다.',
         tag: '3일 이상 증빙 필수',
+        videoTab: 1,
         keywords: ['병결', '질병결석', '진단서', '소견서', '진료확인서', '1~2일', '3일']
       },
       {
@@ -602,6 +657,7 @@
         q: '법정감염병(코로나19, 독감 등) 출석인정 서류는 무엇인가요?',
         a: '코로나19, 독감 등 전염성 질병(법정감염병)은 출석인정 결석으로 처리됩니다.\n제출서류: 질병명이 명확히 기재된 의사진단서, 의사소견서, 진료확인서 중 택1하여 NEIS 학부모서비스 결석신고서에 첨부해 주세요.',
         tag: '질병명 기재 필수',
+        videoTab: 1,
         keywords: ['법정감염병', '코로나', '독감', '전염성', '진단서', '출석인정']
       },
       {
@@ -626,6 +682,7 @@
         q: '교외체험학습 연간 허용 일수 및 반일 기준은 어떻게 되나요?',
         a: '• 연간 허용 일수: 모든 유형 통합 연간 20일 이하 (토·일·공휴일 제외, 횟수 제한 없음)\n• 반일 기준: 당일 수업에 참여한 경우에 한해, 수업 불참 시간이 4교시 미만일 경우 반일 허가 가능 (반일 2회 = 1일 간주)\n  - 4교시 날: 1교시 수업 후 2~4교시 체험학습 → 반일 가능\n  - 5교시 날: 1~2교시 수업 후 3~5교시 체험학습 → 반일 가능\n  - 6교시 날: 1~3교시 체험학습 후 4~6교시 수업 → 반일 가능\n※ 학교에 등교하지 않은 경우는 수업시수와 상관없이 1일로 처리됩니다.',
         tag: '연간 20일 이하',
+        videoTab: 3,
         keywords: ['교외체험학습', '체험학습', '20일', '반일', '허용일수', '4교시']
       },
       {
@@ -634,6 +691,7 @@
         q: '교외체험학습 신청서·보고서 제출 기한 및 작성 유의사항은?',
         a: '• 신청서: 실시 2일 전(토·일·공휴일 제외) 제출 완료 (학교장 사전 허가 후 실시)\n  - 목적지·체험장소를 구체적으로 적고, 육하원칙에 따른 \'학습계획\'을 5줄 이상 상세히 작성해야 합니다.\n• 보고서: 체험학습 종료 후 10일 이내 제출 완료\n  - 보고서 양식에 학생이 직접 자필로 작성한 뒤 사진 찍어 첨부파일로 제출합니다.\n\n※ 불허 사유: 학원 수강(예체능 포함), 해외 어학연수, 미인정 유학, 병원 진료 및 검사(질병결석 처리) 등 목적에 부합하지 않는 내용은 허가되지 않습니다.',
         tag: '신청 2일 전 · 보고 10일 이내',
+        videoTab: 4,
         keywords: ['신청서', '보고서', '기한', '2일 전', '10일 이내', '5줄', '자필', '불허']
       },
       {
@@ -642,6 +700,7 @@
         q: '생리통으로 인한 결석은 출석인정이 되나요?',
         a: '생리통으로 인한 결석은 월 1회에 한하여 출석인정 결석으로 처리됩니다.\nNEIS 학부모서비스 결석신고서 제출 시 사유를 구체적으로 기재해 학부모 의견서로 제출해 주세요.',
         tag: '월 1회 출석인정',
+        videoTab: 1,
         keywords: ['생리통', '출석인정', '월 1회', '학부모의견서', '보건']
       },
       {
@@ -650,6 +709,7 @@
         q: '아침 등교 시간과 지각 기준은?',
         a: '본교 등교 시간은 오전 8시 40분부터 오전 9시 00분까지입니다.\n• 안전사고 예방을 위해 오전 8시 40분 이전 조기 등교는 자제해 주시기 바랍니다.\n• 오전 9시 정각부터 1교시 수업이 시작되며, 정문 통과 기준이 아닌 \'오전 9시 교실 입실 기준\'으로 지각이 체크됩니다.',
         tag: '08:40~09:00 · 9시 교실 입실',
+        videoTab: 2,
         keywords: ['등교', '하교', '조퇴', '1교시', '시간', '지각', '결과', '조기 등교', '8시 40분', '9시', '입실', '교실 입실']
       },
       {
@@ -982,7 +1042,8 @@
             </button>
             <div class="acc">
               <div class="acc-inner" id="faq-a-${item.id}">
-                <div class="faq-a">${formatAnswer(item.a)}</div>
+                <div class="faq-a">${formatAnswer(item.a)}${typeof item.videoTab === 'number' && NEIS_VIDEOS[item.videoTab] ? `
+                  <button type="button" class="btn btn-video" data-video="${item.videoTab}">${icon('play')}영상으로 방법 보기 (${escapeHtml(NEIS_VIDEOS[item.videoTab].label)})</button>` : ''}</div>
                 <div class="faq-tools">
                   <button type="button" data-action="link">${icon('link')}이 답변 링크 복사</button>
                   ${state.isAdminMode ? `
@@ -1065,6 +1126,10 @@
 
       // 여러 곳에 있는 버튼을 한 번에 처리
       document.addEventListener('click', (e) => {
+        const videoBtn = e.target.closest('[data-video]');
+        if (videoBtn) { openNeisVideo(Number(videoBtn.dataset.video)); return; }
+        const videoTab = e.target.closest('[data-video-tab]');
+        if (videoTab) { selectNeisVideo(Number(videoTab.dataset.videoTab)); return; }
         const modalBtn = e.target.closest('[data-modal]');
         if (modalBtn) { openModal(modalBtn.dataset.modal); return; }
         if (e.target.closest('[data-close]')) { closeModal(); return; }
@@ -1355,8 +1420,28 @@
     let openModalId = null;
     let modalPushed = false;
 
+    // ---------- 나이스 이용방법 영상 ----------
+    function selectNeisVideo(index) {
+      const i = NEIS_VIDEOS[index] ? index : 0;
+      const video = NEIS_VIDEOS[i];
+      $('neis-video-iframe').src = `https://www.youtube-nocookie.com/embed/${video.id}?playsinline=1&rel=0`;
+      $('neis-video-caption').textContent = `현재 영상: ${i + 1}. ${video.label}`;
+      $('neis-video-external-link').href = `https://www.youtube.com/watch?v=${video.id}`;
+      $('neis-video-tabs').innerHTML = NEIS_VIDEOS.map((v, idx) =>
+        `<button type="button" class="${idx === i ? 'active' : ''}" data-video-tab="${idx}">${idx + 1}. ${escapeHtml(v.label)}</button>`
+      ).join('');
+      const active = $('neis-video-tabs').querySelector('.active');
+      if (active && active.scrollIntoView) active.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+
+    function openNeisVideo(index) {
+      openModal('neis-video-modal');
+      selectNeisVideo(index);
+    }
+
     function hideModal() {
       if (!openModalId) return;
+      if (openModalId === 'neis-video-modal') $('neis-video-iframe').src = '';   // 닫으면 재생 중지
       $(openModalId).classList.remove('show');
       document.body.classList.remove('lock');
       openModalId = null;
